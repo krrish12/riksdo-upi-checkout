@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIKSDO | Small Business Growth Kit</title>
+<style>
+:root{--navy:#102b50;--teal:#087f8c;--bg:#f3f6fa;--muted:#607080}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172536}
+main{max-width:720px;margin:24px auto;padding:16px}.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 30px #102b5012;margin-bottom:16px}
+.brand{font-size:14px;letter-spacing:.18em;color:var(--teal);font-weight:800}.title{font-size:30px;line-height:1.15;color:var(--navy);margin:8px 0}
+.price{font-size:36px;font-weight:800;color:var(--teal)}.muted{color:var(--muted);font-size:14px}
+button{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;background:var(--navy);color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin-top:12px}
+.secondary{background:#e8f1f5;color:var(--navy)}label{display:block;font-weight:650;margin:14px 0 5px}
+input{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:10px;font:inherit}
+.notice{background:#fff8e7;border-left:4px solid #d99a18;padding:12px;border-radius:8px;font-size:14px}
+.pill{display:inline-block;background:#e5f5f1;color:#086b55;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:700}
+.hidden{display:none}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body><main>
+<section class="card">
+<div class="brand">RIKSDO</div><h1 class="title">Small Business Growth Kit</h1>
+<p class="muted">English + Telugu starter templates for Indian small businesses.</p>
+<div class="price">₹199</div><span class="pill">Digital product</span>
+<p>Includes a PDF guide, editable Word templates, Excel enquiry tracker and setup instructions.</p>
+<div class="notice"><b>Manual UPI checkout:</b> Pay using the UPI ID below. Your order remains pending until the payment is checked in the recipient's bank/UPI app.</div>
+<h2>1. Pay using UPI</h2><p><b>UPI ID:</b> <span id="vpa">9978603383-2@ybl</span></p>
+<button id="pay">Open UPI app — Pay ₹199</button><button class="secondary" id="copy">Copy UPI ID</button>
+<p class="muted">If the payment app does not open, copy the UPI ID and pay ₹199 manually. Add the order reference in the payment note if supported.</p>
+<h2>2. Submit payment details</h2>
+<form id="orderForm">
+<label for="name">Your name</label><input id="name" required maxlength="80" autocomplete="name">
+<label for="email">Email address</label><input id="email" type="email" required maxlength="120" autocomplete="email">
+<label for="phone">WhatsApp number (with country code)</label><input id="phone" required maxlength="20" placeholder="+91xxxxxxxxxx">
+<label for="utr">UPI transaction reference / UTR</label><input id="utr" required maxlength="40">
+<label for="date">Payment date</label><input id="date" type="date" required>
+<button type="submit">Prepare order message</button>
+</form>
+<p class="muted">This opens WhatsApp's share flow with the order details. It does not verify payment or send files automatically.</p>
+<div id="result" class="notice hidden" aria-live="polite"></div>
+</section>
+<section class="card"><h2>What happens next?</h2>
+<ol><li>We check the exact ₹199 credit and UTR in the recipient account.</li><li>After verification, we send the product to your email and WhatsApp.</li><li>If payment is pending or unclear, we contact you. Please do not pay twice.</li></ol>
+<div class="notice"><b>Safety:</b> Never share your UPI PIN, OTP, card details or banking password. A screenshot alone is not proof of payment.</div>
+</section><footer>RIKSDO • Digital products • Add your verified support contact before public launch</footer>
+</main>
+<script>
+const UPI_ID="9978603383-2@ybl", AMOUNT="199.00", PAYEE="RIKSDO";
+const ORDER_ID="RIK-"+Date.now().toString().slice(-8);
+const params=new URLSearchParams({pa:UPI_ID,pn:PAYEE,am:AMOUNT,cu:"INR",tn:ORDER_ID});
+document.getElementById("pay").onclick=()=>{location.href="upi://pay?"+params.toString()};
+document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(UPI_ID);alert("UPI ID copied")}catch(e){alert("UPI ID: "+UPI_ID)}};
+document.getElementById("orderForm").onsubmit=e=>{
+e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+const msg=["RIKSDO ORDER — PAYMENT SUBMISSION","Order: "+ORDER_ID,"Amount: INR 199", "Name: "+v("name"),"Email: "+v("email"),"WhatsApp: "+v("phone"),"UTR: "+v("utr"),"Payment date: "+v("date"),"Please verify payment before delivery."].join("\n");
+document.getElementById("result").classList.remove("hidden");
+document.getElementById("result").textContent="Order reference "+ORDER_ID+". Choose WhatsApp or another share option. Order is pending until verified.";
+window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");
+};
+</script></body></html>
