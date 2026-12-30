@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+spring:
+  application:
+    name: riksdo-upi-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/riksdo}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+riksdo:
+  admin-token: ${RIKSDO_ADMIN_TOKEN:change-this-before-deploy}
+  download-token-hours: ${DOWNLOAD_TOKEN_HOURS:72}
+  product-file-url: ${PRODUCT_FILE_URL:}
+  upi-id: ${UPI_ID:9978603383-2@ybl}
+  product-price-paise: 19900
